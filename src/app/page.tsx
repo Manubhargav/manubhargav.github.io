@@ -10,7 +10,7 @@ import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
   return (
-    <main className="flex-1 relative overflow-hidden pb-14">
+    <main className="flex-1 relative overflow-x-clip pb-28 2xl:pb-0">
       <Nav />
       <MobileNav />
       <Hero />

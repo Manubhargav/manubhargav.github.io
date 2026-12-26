@@ -1,11 +1,11 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
+import { motion } from "motion/react";
 
 export function Contact() {
   return (
-    <section id="contact" className="px-6 py-24 bg-card border-t border-border">
-      <div className="max-w-2xl mx-auto">
+    <section id="contact" className="py-20 md:py-24 bg-card border-t border-border">
+      <div className="section-shell max-w-2xl">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

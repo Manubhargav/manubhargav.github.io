@@ -1,85 +1,93 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "motion/react";
+import { useEffect, useRef } from "react";
 import { GALLERY } from "@/lib/data";
 import { ProjectImage } from "@/components/ui/project-image";
 
+/**
+ * landonorris-style horizontal scroll driven by vertical scrollbar.
+ * Sparse masonry row with occasional standalone captions.
+ * Section height == horizontal travel (no dead whitespace).
+ */
 export function Gallery() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
-  const layout = [
-    { col: 1, row: 1, rows: 3, className: "aspect-[3/4] hover:scale-105" },
-    { col: 2, row: 1, rows: 2, className: "aspect-square hover:scale-105" },
-    { col: 4, row: 1, rows: 3, className: "aspect-[3/4] hover:scale-105" },
-    { col: 1, row: 4, rows: 2, className: "aspect-square hover:scale-105" },
-    { col: 2, row: 3, rows: 2, className: "aspect-[3/4] hover:scale-105" },
-    { col: 4, row: 4, rows: 2, className: "aspect-square hover:scale-105" },
-    { col: 1, row: 6, rows: 2, className: "aspect-[3/4] hover:scale-105" },
-    { col: 2, row: 5, rows: 2, className: "aspect-square hover:scale-105" },
-  ];
+  useEffect(() => {
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (!section || !track) return;
+
+    const size = () => {
+      const travel = Math.max(track.scrollWidth - window.innerWidth, 0);
+      section.style.height = `${travel + window.innerHeight}px`;
+    };
+    size();
+    window.addEventListener("resize", size);
+
+    let rafId: number;
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const scrollDistance = section.offsetHeight - vh;
+        const scrolled = -rect.top;
+        const progress = Math.min(Math.max(scrolled / scrollDistance, 0), 1);
+        const maxTranslate = track.scrollWidth - window.innerWidth;
+        track.style.transform = `translateX(${-progress * maxTranslate}px)`;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", size);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
-    <section
-      ref={ref}
-      id="gallery"
-      className="relative px-6 py-24 overflow-hidden"
-    >
-      <div className="max-w-6xl mx-auto mb-16">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.7 }}
-          className="text-3xl font-bold text-foreground"
+    <section ref={sectionRef} id="gallery" className="relative">
+      <div className="sticky top-0 h-screen overflow-hidden flex items-center">
+        <div
+          ref={trackRef}
+          className="flex items-center gap-16 md:gap-28 pl-[8vw] will-change-transform"
+          style={{ width: "max-content" }}
         >
-          Moments
-        </motion.h2>
-      </div>
-
-      <div className="relative max-w-6xl mx-auto grid-cols-4 gap-4">
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div
-              key={i}
-              className="absolute -top-1/2 left-0 right-0 h-[200%] border-t-2 border-border/20 rounded-full rotate-3 -z-10"
-              style={{
-                transform: `rotate(${i * 6}deg) scale(${1 + i * 0.05})`,
-              }}
-            />
-          ))}
-        </div>
-
-        <div className="relative z-10 grid grid-cols-4 gap-4">
-          {layout.map((pos, i) => {
-            const item = GALLERY[i % GALLERY.length];
+          {GALLERY.map((item, i) => {
+            // Standalone caption moment
+            if (!("src" in item) || !item.src) {
+              return (
+                <p
+                  key={item.id}
+                  className="shrink-0 w-[60vw] md:w-[24vw] text-lg md:text-xl text-muted-foreground leading-relaxed"
+                  style={{ transform: `translateY(${i % 2 ? 6 : -6}vh)` }}
+                >
+                  {"note" in item ? item.note : ""}
+                </p>
+              );
+            }
+            const tall = "tall" in item ? item.tall : false;
+            const width = tall ? "w-[80vw] md:w-[36vw]" : "w-[70vw] md:w-[30vw]";
+            const offsets = [-5, 4, -2, 5];
+            const yOff = offsets[i % offsets.length];
             return (
-              <motion.figure
+              <figure
                 key={item.id}
-                style={{
-                  gridColumnStart: pos.col,
-                  gridRowStart: pos.row,
-                  gridRowEnd: pos.rows,
-                }}
-                initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.6, delay: i * 0.05 }}
-                className={`group ${pos.className}`}
+                className={`shrink-0 ${width} flex flex-col`}
+                style={{ transform: `translateY(${yOff}vh)` }}
               >
-                <div className="relative rounded-lg overflow-hidden aspect-[3/4] bg-card">
-                  <ProjectImage
-                    src={item.src}
-                    alt={item.caption}
-                    className="h-full w-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
+                <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-border/50 shadow-lg">
+                  <ProjectImage src={item.src} alt={item.caption} className="w-full h-full object-cover" />
                 </div>
-                <figcaption className="mt-2 flex items-center justify-between text-xs uppercase tracking-wide text-muted-foreground">
-                  <span className="text-primary/70">{item.caption}</span>
+                <figcaption className="mt-2 text-[11px] uppercase tracking-widest text-muted-foreground/70 text-center">
+                  {item.caption}
                 </figcaption>
-              </motion.figure>
+              </figure>
             );
           })}
+          <div className="shrink-0 w-[20vw]" aria-hidden="true" />
         </div>
       </div>
     </section>

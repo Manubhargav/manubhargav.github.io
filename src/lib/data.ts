@@ -1,7 +1,7 @@
 export const HERO = {
   name: "Manu Srirangarajan",
-  monogram: "MS/",
-  role: "Senior Software Engineer",
+  monogram: "MS",
+  role: "Front-end Engineer",
   tagline: "I try making the web an awesome place.",
   resume: "/assets/resume.pdf",
   location: "Seattle, WA",
@@ -16,14 +16,14 @@ export const SOCIALS = [
 ] as const;
 
 export const MARQUEE = [
-  { label: "Amazon", icon: "amazon" },
-  { label: "Splunk", icon: "splunk" },
-  { label: "Cisco", icon: "cisco" },
-  { label: "Truist", icon: "truist" },
-  { label: "UL", icon: "ul" },
-  { label: "SDSU", icon: "sdsu" },
-  { label: "Udacity", icon: "udacity" },
-  { label: "VTU Belagavi", icon: "vtu" },
+  { label: "Amazon", icon: "amazon", href: "https://www.aboutamazon.com/" },
+  { label: "Splunk", icon: "splunk", href: "https://www.splunk.com/" },
+  { label: "Cisco", icon: "cisco", href: "https://www.cisco.com/" },
+  { label: "Truist", icon: "truist", href: "https://www.truist.com/" },
+  { label: "UL", icon: "ul", href: "https://www.ul.com/" },
+  { label: "SDSU", icon: "sdsu", href: "https://www.sdsu.edu/" },
+  { label: "Udacity", icon: "udacity", href: "https://www.udacity.com/" },
+  { label: "VTU Belagavi", icon: "vtu", href: "https://vtu.ac.in/" },
 ] as const;
 
 export const PROJECTS = [
@@ -70,34 +70,6 @@ export const PROJECTS = [
     ],
   },
   {
-    id: "mood-board",
-    title: "Mood Board Creator",
-    subtitle: "Canvas-based mood board with real-time collaboration",
-    description:
-      "Visual mood board application with canvas-based image manipulation and real-time collaboration, built with React, TypeScript, Tailwind CSS, Konva.js, Firebase, Zustand, and Framer Motion.",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Konva.js", "Firebase", "Zustand", "Framer Motion"],
-    link: "https://mood-board-jet.vercel.app/",
-    repo: "https://github.com/Manubhargav/mood-board",
-    shots: [
-      { src: "/projects/mood-board-hero.png", caption: "Landing page" },
-      { src: "/projects/mood-board-canvas.png", caption: "Canvas and image tools" },
-    ],
-  },
-  {
-    id: "instant-poll",
-    title: "InstantPoll",
-    subtitle: "Real-time polling app with live results",
-    description:
-      "Real-time polling with live results and dynamic charts, built with React, TypeScript, Tailwind CSS, Firebase, Zustand, and Framer Motion.",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Zustand", "Framer Motion"],
-    link: "https://instant-poll-coral.vercel.app/",
-    repo: "https://github.com/Manubhargav/instant-poll",
-    shots: [
-      { src: "/projects/instant-poll-hero.png", caption: "Landing page" },
-      { src: "/projects/instant-poll-live.png", caption: "Live results and charts" },
-    ],
-  },
-  {
     id: "namma-metro",
     title: "Namma Metro Map",
     subtitle: "Interactive Bengaluru metro map",
@@ -108,7 +80,7 @@ export const PROJECTS = [
     repo: "https://github.com/Manubhargav/NammaMetroMap",
     shots: [
       { src: "/projects/namma-metro-map.png", caption: "Interactive metro map" },
-      { src: "/projects/namma-metro-map.png", caption: "Metro lines and stations" },
+      { src: "/projects/namma-metro.png", caption: "Metro lines and stations" },
     ],
   },
 ] as const;
@@ -163,12 +135,150 @@ export const EDUCATION = [
 ] as const;
 
 export const GALLERY = [
-  { id: "01", src: "/gallery/01.svg", caption: "Moment 01", tall: true },
-  { id: "02", src: "/gallery/02.svg", caption: "Moment 02", tall: false },
-  { id: "03", src: "/gallery/03.svg", caption: "Moment 03", tall: true },
-  { id: "04", src: "/gallery/04.svg", caption: "Moment 04", tall: false },
-  { id: "05", src: "/gallery/05.svg", caption: "Moment 05", tall: true },
-  { id: "06", src: "/gallery/06.svg", caption: "Moment 06", tall: false },
-  { id: "07", src: "/gallery/07.svg", caption: "Moment 07", tall: true },
-  { id: "08", src: "/gallery/08.svg", caption: "Moment 08", tall: false },
+  { id: "01", src: "/projects/depthfield-hero.png", caption: "Depthfield", tall: true },
+  { id: "n1", note: "Shipping real-time interfaces since 2017." },
+  { id: "02", src: "/projects/mini-figma-hero.png", caption: "Mini Figma", tall: false },
+  { id: "03", src: "/projects/boardly-hero.png", caption: "Boardly", tall: true },
+  { id: "n2", note: "Obsessed with motion, state and the details in between." },
+  { id: "06", src: "/projects/namma-metro-map.png", caption: "Namma Metro", tall: false },
+] as const;
+
+export const TIMELINE = [
+  {
+    year: "1995",
+    numericYear: 1995,
+    kicker: "The beginning",
+    title: "Born in India",
+    summary: "The start of the journey that eventually led to a career in software engineering and web craft.",
+    skills: ["Curiosity", "Logic", "Foundations"],
+    events: [],
+  },
+  {
+    year: "2005",
+    numericYear: 2005,
+    kicker: "Formative years",
+    title: "Boarding school at JNV (CBSE)",
+    summary: "Selected for Jawahar Navodaya Vidyalaya, a residential school environment that fostered independence, curiosity, and disciplined problem-solving.",
+    skills: ["Mathematics", "Physics", "Computer Science"],
+    events: [
+      {
+        period: "2005 - 2012",
+        title: "Residential Schooling (CBSE)",
+        place: "Jawahar Navodaya Vidyalaya",
+        description: "Intensive science education, early programming interest, and CBSE graduation.",
+      },
+    ],
+  },
+  {
+    year: "2012",
+    numericYear: 2012,
+    kicker: "Undergraduate degree",
+    title: "Bachelor's at VTU Belagavi",
+    summary: "Commenced Bachelor of Engineering in Information Science at Visvesvaraya Technological University, Belagavi, diving deep into computer science fundamentals.",
+    skills: ["C/C++", "Java", "Data Structures", "Algorithms", "Databases"],
+    events: [
+      {
+        period: "Sep 2012 - Jun 2016",
+        title: "Bachelor of Engineering, Information Science",
+        place: "Visvesvaraya Technological University, Belagavi",
+        description: "Built the computer science and software engineering foundation for the work that followed.",
+      },
+    ],
+  },
+  {
+    year: "2016",
+    numericYear: 2016,
+    kicker: "Graduation & first role",
+    title: "Graduation + UL Internship in Gurgaon",
+    summary: "Graduated with an engineering degree and joined Underwriters Laboratories (UL) in Gurgaon as an engineering intern, architecting decoupled cloud inspection workflows.",
+    skills: ["AWS Step Functions", "Cloud Architecture", "JavaScript", "Python"],
+    events: [
+      {
+        period: "2016",
+        title: "Engineering Intern",
+        place: "UL (Underwriters Laboratories) · Gurgaon, India",
+        description: "Developed a decoupled Step Functions solution for UL fire safety inspectors to run building-code inspections and flag non-compliance inside building parts.",
+      },
+    ],
+  },
+  {
+    year: "2017",
+    numericYear: 2017,
+    kicker: "Enterprise scale",
+    title: "Senior Engineer for Truist (via Infosys)",
+    summary: "Delivered an enterprise financial platform handling millions of daily transactions and mentored seven engineers over four years in Bangalore.",
+    skills: ["Angular", "TypeScript", "Java Spring Boot", "RxJS", "Microservices"],
+    events: [
+      {
+        period: "Feb 2017 - Jun 2021",
+        title: "Senior Software Engineer",
+        place: "Truist Financial (via Infosys) · Bangalore, India",
+        description: "Delivered high-throughput banking systems with 99.95% uptime and mentored junior engineers.",
+      },
+    ],
+  },
+  {
+    year: "2021",
+    numericYear: 2021,
+    kicker: "Graduate school in US",
+    title: "MS in Computer Science at SDSU",
+    summary: "Moved to the United States to pursue a Master of Science in Computer Science at San Diego State University, focusing on modern distributed systems and frontend architecture.",
+    skills: ["React", "TypeScript", "Distributed Systems", "Vite", "Zustand"],
+    events: [
+      {
+        period: "Aug 2021 - May 2023",
+        title: "Master of Science, Computer Science",
+        place: "San Diego State University · San Diego, CA",
+        description: "Advanced graduate study in algorithms, distributed systems, and real-time web applications.",
+      },
+    ],
+  },
+  {
+    year: "2022",
+    numericYear: 2022,
+    kicker: "Silicon Valley internship",
+    title: "Software Engineer Intern at Splunk",
+    summary: "Spent the summer in San Jose building UI component libraries and observability dashboards for enterprise product teams.",
+    skills: ["React", "TypeScript", "Design Systems", "Storybook", "Jest"],
+    events: [
+      {
+        period: "Jun 2022 - Aug 2022",
+        title: "Software Engineer Intern",
+        place: "Splunk · San Jose, CA",
+        description: "Contributed reusable UI components and automated testing suites for security monitoring products.",
+      },
+    ],
+  },
+  {
+    year: "2023",
+    numericYear: 2023,
+    kicker: "Master's complete & full-time",
+    title: "Graduate Masters + Join Splunk Full-Time",
+    summary: "Graduated with MS in Computer Science from SDSU and returned to Splunk full-time in San Jose, scaling the shared design system across four product teams.",
+    skills: ["React", "TypeScript", "WebSockets", "Cypress", "Storybook", "Performance"],
+    events: [
+      {
+        period: "Jun 2023 - Oct 2024",
+        title: "Software Engineer",
+        place: "Splunk · San Jose, CA",
+        description: "Built shared component library used by four product teams, cut build times by 30%, and shipped WebSocket dashboards.",
+      },
+    ],
+  },
+  {
+    year: "2024",
+    numericYear: 2024,
+    kicker: "Seattle & Amazon",
+    title: "Joined Amazon in Seattle",
+    summary: "Moved to Seattle in November 2024 and joined Amazon as a Front-end Engineer, leading interfaces and Python services for security incident response.",
+    skills: ["React", "TypeScript", "Python", "Flask", "AWS", "TanStack Query"],
+    events: [
+      {
+        period: "Nov 2024 - Present",
+        title: "Front-end Engineer",
+        place: "Amazon · Seattle, WA",
+        description: "Leading frontend on a security incident response platform serving 5,000+ users, building Python APIs and AWS cloud services.",
+      },
+    ],
+  },
 ] as const;

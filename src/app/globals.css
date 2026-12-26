@@ -48,8 +48,35 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: ui-mono, SFMono-Regular, Menlo, Consolas, monospace;
-  overflow-x: hidden;
+  font-size: 15px;
+  overflow-x: clip;
+  caret-color: var(--primary);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Themed browser surfaces: scrollbar + selection carry the palette */
+html {
+  scrollbar-color: var(--border-hover) var(--background);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+::selection {
+  background: var(--primary);
+  color: var(--accent-foreground);
 }
 
 @theme inline {
@@ -68,6 +95,22 @@ body {
   --radius-lg: calc(var(--radius) + 4px);
   --font-sans: ui-mono, SFMono-Regular, Menlo, Consolas, monospace;
   --font-mono: ui-mono, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Shared content rhythm. Fixed navigation lives outside this measure. */
+.section-shell {
+  width: min(calc(100% - 2.5rem), 75rem);
+  margin-inline: auto;
+}
+
+section[id] {
+  scroll-margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    width: min(calc(100% - 4rem), 75rem);
+  }
 }
 
 /* Skeleton shimmer */
@@ -108,18 +151,20 @@ body {
   scrollbar-width: none;
 }
 
-/* Marquee */
+/* Marquee: single set enters from right, crosses, exits left, then a breath of
+   empty space before the next pass. No duplicated logos. */
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translateX(100vw);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateX(-100%);
   }
 }
 
 .marquee-track {
-  animation: marquee 32s linear infinite;
+  animation: marquee 45s linear infinite;
+  will-change: transform;
 }
 
 .marquee-track:hover {
@@ -127,8 +172,32 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .career-timeline {
+    height: auto !important;
+  }
+  .career-timeline .career-sticky {
+    position: relative;
+    height: 100svh;
+    overflow-x: auto;
+  }
+  .career-timeline .career-track {
+    transform: none !important;
+  }
   .marquee-track {
     animation: none;
+  }
+  .reveal {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -136,6 +205,38 @@ body {
 *:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+/* Cascading char roll-up hover (ported from v1 .char-wrap) */
+.char-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  white-space: pre;
+  overflow: hidden;
+}
+.char-wrap .char-inner {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: var(--delay, 0s);
+}
+.char-wrap::after {
+  content: attr(data-char);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+  transition-delay: var(--delay, 0s);
+}
+a:hover .char-wrap .char-inner,
+a:hover .char-wrap::after,
+button:hover .char-wrap .char-inner,
+button:hover .char-wrap::after,
+.group:hover .char-wrap .char-inner,
+.group:hover .char-wrap::after {
+  transform: translateY(-100%);
 }
 
 /* Scroll-driven reveals: visible by default, animated where view() is supported. */

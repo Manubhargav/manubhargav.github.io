@@ -8,9 +8,11 @@ type ProjectImageProps = {
   src: string;
   alt: string;
   className?: string;
+  imgClassName?: string;
+  eager?: boolean;
 };
 
-export function ProjectImage({ src, alt, className }: ProjectImageProps) {
+export function ProjectImage({ src, alt, className, imgClassName, eager = false }: ProjectImageProps) {
   const [loaded, setLoaded] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -33,10 +35,13 @@ export function ProjectImage({ src, alt, className }: ProjectImageProps) {
         ref={ref}
         src={src}
         alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}
         className={cn(
-          "h-full w-full object-cover transition-opacity duration-500",
+          "h-full w-full object-cover transition-[opacity,transform] duration-500",
+          imgClassName,
           loaded ? "opacity-100" : "opacity-0"
         )}
       />
